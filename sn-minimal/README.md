@@ -1,5 +1,9 @@
 # SN Minimal — Garmin Watch Face
 
+[![SN Minimal](./assets/sn-minimal-hero-1440x720.png)](https://apps.garmin.com/apps/bfeb0b50-b037-4150-ba27-278a41132956)
+
+**[Pobierz w Garmin Connect IQ Store](https://apps.garmin.com/apps/bfeb0b50-b037-4150-ba27-278a41132956)**
+
 Minimalistyczna cyfrowa tarcza dla okrągłych zegarków Garmin AMOLED (`454×454`, `416×416`, `390×390`) na czystym czarnym tle (`#000000`) z logo **SN**.
 
 ## Funkcje
