@@ -187,8 +187,8 @@ class SnCarbonView extends WatchUi.WatchFace {
             Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
         );
 
-        // Dim thin 1px outlined colon squares
-        resetOpaqueColor(dc, 0x6E1818);
+        // Dim thin 1px outlined colon squares matching AOD digits
+        resetOpaqueColor(dc, 0x5C5C5C);
         dc.drawRectangle(CENTER_X + dx - 5, (clockCy - 22) - 5, 10, 11);
         dc.drawRectangle(CENTER_X + dx - 5, (clockCy + 22) - 5, 10, 11);
 
@@ -341,22 +341,20 @@ class SnCarbonView extends WatchUi.WatchFace {
             Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
         );
 
-        if (_colonGlow != null) {
-            var colon = _colonGlow as Graphics.BitmapType;
-            dc.drawBitmap(
-                CENTER_X - (colon.getWidth() / 2),
-                CLOCK_CY - (colon.getHeight() / 2),
-                colon
-            );
-        } else {
-            setFillTool(dc, 0x55FF1A1A);
-            dc.fillRoundedRectangle(CENTER_X - 8, CLOCK_CY - 22 - 8, 16, 17, 4);
-            dc.fillRoundedRectangle(CENTER_X - 8, CLOCK_CY + 22 - 8, 16, 17, 4);
-            setFillTool(dc, 0xFFFFD6D6);
-            dc.fillRoundedRectangle(CENTER_X - 5, CLOCK_CY - 22 - 5, 10, 11, 2);
-            dc.fillRoundedRectangle(CENTER_X - 5, CLOCK_CY + 22 - 5, 10, 11, 2);
-            resetOpaqueColor(dc, 0xFFFFFF);
-        }
+        // Crisp white colon squares with matching (+2, +3) drop shadow like the digits
+        var dotW = 12;
+        var dotH = 12;
+        var dotX = CENTER_X - (dotW / 2);
+        var topY = (CLOCK_CY - 21) - (dotH / 2);
+        var botY = (CLOCK_CY + 21) - (dotH / 2);
+
+        resetOpaqueColor(dc, 0x050507);
+        dc.fillRoundedRectangle(dotX + 2, topY + 3, dotW, dotH, 3);
+        dc.fillRoundedRectangle(dotX + 2, botY + 3, dotW, dotH, 3);
+
+        resetOpaqueColor(dc, 0xFFFFFF);
+        dc.fillRoundedRectangle(dotX, topY, dotW, dotH, 3);
+        dc.fillRoundedRectangle(dotX, botY, dotW, dotH, 3);
     }
 
     private function drawMiddleBar(dc as Dc, data as WatchData) as Void {
@@ -615,30 +613,62 @@ class SnCarbonView extends WatchUi.WatchFace {
 
     private function drawPerimeterLaser(dc as Dc, sec as Number) as Void {
         var deg = (sec % 60) * 6.0;
-        var headCiq = clockDegToCiqDeg(deg);
 
-        // Layer 1: outer faint 18-deg comet trail
-        setStrokeTool(dc, 0x55D00000);
-        dc.setPenWidth(4);
-        dc.drawArc(CENTER_X, CENTER_Y, LASER_R, Graphics.ARC_COUNTER_CLOCKWISE, headCiq, clockDegToCiqDeg(deg - 18.0));
+        // Smooth 18-segment tapered neon comet trail spanning 24 deg behind laser head
+        var totalTrail = 24.0;
+        var steps = 18;
+        var segDeg = totalTrail / steps.toFloat();
 
-        // Layer 2: mid 11-deg comet trail
-        setStrokeTool(dc, 0xCCB00808);
-        dc.setPenWidth(3);
-        dc.drawArc(CENTER_X, CENTER_Y, LASER_R, Graphics.ARC_COUNTER_CLOCKWISE, headCiq, clockDegToCiqDeg(deg - 11.0));
+        for (var i = 0; i < steps; i++) {
+            // t = 0.0 at tail tip -> 1.0 right at laser head
+            var t = (i + 1).toFloat() / steps.toFloat();
+            var t2 = t * t;
 
-        // Layer 3: hot 5-deg comet trail
-        setStrokeTool(dc, 0xFFFF2A2A);
-        dc.setPenWidth(2);
-        dc.drawArc(CENTER_X, CENTER_Y, LASER_R, Graphics.ARC_COUNTER_CLOCKWISE, headCiq, clockDegToCiqDeg(deg - 5.0));
+            var segEnd = deg - (totalTrail - (i + 1) * segDeg);
+            var segStart = deg - (totalTrail - i * segDeg) - 0.6; // 0.6 deg overlap removes any seam
 
-        // Laser head at r = 213
+            // Outer soft bloom halo along the trail
+            var haloAlpha = Math.round(12.0 + 78.0 * t2).toNumber();
+            var haloArgb = (haloAlpha << 24) | 0xE60808;
+            var haloW = (t > 0.55) ? 6 : ((t > 0.25) ? 5 : 4);
+            setStrokeTool(dc, haloArgb);
+            dc.setPenWidth(haloW);
+            dc.drawArc(
+                CENTER_X,
+                CENTER_Y,
+                LASER_R,
+                Graphics.ARC_COUNTER_CLOCKWISE,
+                clockDegToCiqDeg(segEnd),
+                clockDegToCiqDeg(segStart)
+            );
+
+            // Inner core beam smoothly brightening & thickening toward head
+            var coreAlpha = Math.round(24.0 + 231.0 * t2).toNumber();
+            var rCol = Math.round(170.0 + 85.0 * t).toNumber();
+            var gbCol = Math.round(8.0 + 72.0 * (t2 * t)).toNumber();
+            var coreArgb = (coreAlpha << 24) | (rCol << 16) | (gbCol << 8) | gbCol;
+            var coreW = (t > 0.70) ? 3 : ((t > 0.30) ? 2 : 1);
+            setStrokeTool(dc, coreArgb);
+            dc.setPenWidth(coreW);
+            dc.drawArc(
+                CENTER_X,
+                CENTER_Y,
+                LASER_R,
+                Graphics.ARC_COUNTER_CLOCKWISE,
+                clockDegToCiqDeg(segEnd),
+                clockDegToCiqDeg(segStart)
+            );
+        }
+
+        // Multi-layer radial bloom laser head at r = 215
         var headPos = pointOnCircleClock(CENTER_X, CENTER_Y, LASER_R.toFloat(), deg);
+        setFillTool(dc, 0x26FF1010);
+        dc.fillCircle(headPos[0], headPos[1], 9);
         setFillTool(dc, 0x55FF1A1A);
-        dc.fillCircle(headPos[0], headPos[1], 7);
-        setFillTool(dc, 0xFFFF2424);
+        dc.fillCircle(headPos[0], headPos[1], 6);
+        setFillTool(dc, 0xEEFF2626);
         dc.fillCircle(headPos[0], headPos[1], 4);
-        setFillTool(dc, 0xFFFFE6E6);
+        setFillTool(dc, 0xFFFFEFEF);
         dc.fillCircle(headPos[0], headPos[1], 2);
 
         resetOpaqueColor(dc, 0xFFFFFF);
