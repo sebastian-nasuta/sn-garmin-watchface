@@ -1,0 +1,19 @@
+<resources>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png" dithering="none" automaticPalette="false" />
+    <bitmap id="DialBg" filename="dial_bg.png" dithering="none" automaticPalette="false" />
+    <bitmap id="ColonGlow" filename="colon_glow.png" dithering="none" automaticPalette="false" />
+    <bitmap id="IconAlarm" filename="icon_alarm.png" dithering="none" automaticPalette="false" />
+    <bitmap id="IconNotif" filename="icon_notif.png" dithering="none" automaticPalette="false" />
+    <bitmap id="IconSteps" filename="icon_steps.png" dithering="none" automaticPalette="false" />
+    <bitmap id="IconHeart" filename="icon_heart.png" dithering="none" automaticPalette="false" />
+    <bitmap id="IconStress" filename="icon_stress.png" dithering="none" automaticPalette="false" />
+    <bitmap id="WeatherClear" filename="weather_clear.png" dithering="none" automaticPalette="false" />
+    <bitmap id="WeatherPartlyCloudy" filename="weather_partly_cloudy.png" dithering="none" automaticPalette="false" />
+    <bitmap id="WeatherCloudy" filename="weather_cloudy.png" dithering="none" automaticPalette="false" />
+    <bitmap id="WeatherRain" filename="weather_rain.png" dithering="none" automaticPalette="false" />
+    <bitmap id="WeatherStorm" filename="weather_storm.png" dithering="none" automaticPalette="false" />
+    <bitmap id="WeatherSnow" filename="weather_snow.png" dithering="none" automaticPalette="false" />
+    <bitmap id="WeatherFog" filename="weather_fog.png" dithering="none" automaticPalette="false" />
+    <bitmap id="WeatherWind" filename="weather_wind.png" dithering="none" automaticPalette="false" />
+    <bitmap id="WeatherUnknown" filename="weather_unknown.png" dithering="none" automaticPalette="false" />
+</resources>

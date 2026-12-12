@@ -1,0 +1,8 @@
+<resources>
+    <fonts>
+        <font id="ClockActive" filename="clock_active.fnt" antialias="true" />
+        <font id="ClockAod" filename="clock_aod.fnt" antialias="true" />
+        <font id="UiText" filename="ui_text.fnt" antialias="true" />
+        <font id="UiTextAod" filename="ui_text_aod.fnt" antialias="true" />
+    </fonts>
+</resources>
