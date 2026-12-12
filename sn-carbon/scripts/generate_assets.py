@@ -160,7 +160,7 @@ def build_dial_bg():
     photoreal_src = os.path.join(ROOT_DIR, "assets", "dial_bg_clean_raw.jpg")
     if os.path.isfile(photoreal_src):
         src = Image.open(photoreal_src).convert("RGB")
-        cropped = src.crop((126, 126, 898, 898))
+        cropped = src.crop((139, 139, 885, 885))
         dial = cropped.resize((SIZE, SIZE), Image.LANCZOS)
         yy, xx = np.mgrid[0:SIZE, 0:SIZE]
         dist = np.hypot(xx - (SIZE / 2.0 - 0.5), yy - (SIZE / 2.0 - 0.5))
@@ -858,7 +858,7 @@ def build_ui_font(name: str, font_path: str, fnt_file: str, png_file: str, cap_t
         adv_px = max(gw + 1, int(round(ttf.getlength(ch) * scale / ss_f)))
         glyphs[ord(ch)] = (g_img, 0, yoff, adv_px)
 
-    return render_bmfont_sheet(name, name, fnt_file, png_file, line_h, glyphs, 256, 128)
+    return render_bmfont_sheet(name, name, fnt_file, png_file, line_h, glyphs, 384, 192)
 
 
 def main():
@@ -869,8 +869,8 @@ def main():
     build_icons()
     build_weather_icons()
     s_act, s_aod = build_clock_fonts()
-    s_ui = build_ui_font("UiText", FONT_UI, "ui_text.fnt", "ui_text.png", cap_target=13)
-    s_ui_aod = build_ui_font("UiTextAod", FONT_UI_AOD, "ui_text_aod.fnt", "ui_text_aod.png", cap_target=11)
+    s_ui = build_ui_font("UiText", FONT_UI, "ui_text.fnt", "ui_text.png", cap_target=17)
+    s_ui_aod = build_ui_font("UiTextAod", FONT_UI_AOD, "ui_text_aod.fnt", "ui_text_aod.png", cap_target=13)
     print("Generated SN Carbon assets:")
     print("  ClockActive:", s_act)
     print("  ClockAod:", s_aod)
