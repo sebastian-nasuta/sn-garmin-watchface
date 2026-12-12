@@ -11,14 +11,14 @@ class SnCarbonView extends WatchUi.WatchFace {
     private static const CLOCK_CY = 230;
     private static const HOURS_RIGHT_X = 211;
     private static const MINS_LEFT_X = 243;
-    private static const LASER_R = 215;
+    private static const LASER_R = 221;
 
     private static const ECG_POINTS = [
-        [193, 398], [200, 398], [202, 395], [204, 398],
-        [207, 401], [210, 380], [213, 406], [215, 398],
-        [219, 394], [222, 398], [232, 398], [234, 395],
-        [236, 398], [239, 401], [242, 380], [245, 406],
-        [247, 398], [251, 394], [254, 398], [261, 398]
+        [192, 405], [199, 405], [201, 402], [203, 405],
+        [206, 408], [209, 387], [212, 413], [214, 405],
+        [218, 401], [221, 405], [233, 405], [235, 402],
+        [237, 405], [240, 408], [243, 387], [246, 413],
+        [248, 405], [252, 401], [255, 405], [262, 405]
     ];
 
     private var _isSleeping as Boolean = false;
@@ -206,15 +206,15 @@ class SnCarbonView extends WatchUi.WatchFace {
     private function drawTopLeftStatus(dc as Dc, data as WatchData) as Void {
         var uiFont = (_fontUi != null) ? (_fontUi as Graphics.FontType) : Graphics.FONT_XTINY;
 
-        // Alarms row (cy = 117)
+        // Alarms row (cy = 114)
         if (_iconAlarm != null) {
             var bmpAlarm = _iconAlarm as Graphics.BitmapType;
-            dc.drawBitmap(92 - (bmpAlarm.getWidth() / 2), 119 - (bmpAlarm.getHeight() / 2), bmpAlarm);
+            dc.drawBitmap(86 - (bmpAlarm.getWidth() / 2), 116 - (bmpAlarm.getHeight() / 2), bmpAlarm);
         }
         resetOpaqueColor(dc, (data.alarmCount > 0) ? 0xE6EAEF : 0x7A808C);
         dc.drawText(
-            108,
-            117,
+            104,
+            114,
             uiFont,
             data.alarmCount.toString(),
             Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
@@ -223,11 +223,11 @@ class SnCarbonView extends WatchUi.WatchFace {
         // Notifications row (cy = 144)
         if (_iconNotif != null) {
             var bmpNotif = _iconNotif as Graphics.BitmapType;
-            dc.drawBitmap(92 - (bmpNotif.getWidth() / 2), 146 - (bmpNotif.getHeight() / 2), bmpNotif);
+            dc.drawBitmap(86 - (bmpNotif.getWidth() / 2), 146 - (bmpNotif.getHeight() / 2), bmpNotif);
         }
         resetOpaqueColor(dc, (data.notificationCount > 0) ? 0xE6EAEF : 0x7A808C);
         dc.drawText(
-            108,
+            104,
             144,
             uiFont,
             data.notificationCount.toString(),
@@ -238,16 +238,16 @@ class SnCarbonView extends WatchUi.WatchFace {
     private function drawTopRightBattery(dc as Dc, data as WatchData) as Void {
         var uiFont = (_fontUi != null) ? (_fontUi as Graphics.FontType) : Graphics.FONT_XTINY;
 
-        var bx = 335;
-        var by = 111;
-        var bw = 26;
-        var bh = 14;
+        var bx = 340;
+        var by = 108;
+        var bw = 28;
+        var bh = 15;
 
         resetOpaqueColor(dc, 0xCBD2DC);
         dc.setPenWidth(2);
         dc.drawRoundedRectangle(bx, by, bw, bh, 2);
         dc.setPenWidth(1);
-        dc.fillRectangle(bx + bw, 115, 3, 6);
+        dc.fillRectangle(bx + bw, 112, 3, 7);
 
         var fillColor = 0xE6EAEF;
         if (data.batteryPct <= 20) {
@@ -277,12 +277,12 @@ class SnCarbonView extends WatchUi.WatchFace {
         }
 
         if (data.isCharging) {
-            drawChargingBolt(dc, bx + (bw / 2), 118);
+            drawChargingBolt(dc, bx + (bw / 2), 115);
         }
 
         resetOpaqueColor(dc, (data.batteryPct <= 20) ? 0xFF3B30 : 0xFFFFFF);
         dc.drawText(
-            350,
+            355,
             144,
             uiFont,
             data.batteryPct.toString() + "%",
@@ -362,19 +362,19 @@ class SnCarbonView extends WatchUi.WatchFace {
 
         resetOpaqueColor(dc, 0xF0F2F5);
         dc.drawText(
-            152,
-            317,
+            146,
+            320,
             uiFont,
             data.dateText,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
         );
 
-        _weatherRenderer.draw(dc, 272, 318, data.weatherCondition);
+        _weatherRenderer.draw(dc, 270, 321, data.weatherCondition);
 
         resetOpaqueColor(dc, 0xF0F2F5);
         dc.drawText(
             294,
-            317,
+            320,
             uiFont,
             data.tempText,
             Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
@@ -388,22 +388,22 @@ class SnCarbonView extends WatchUi.WatchFace {
         var gap = 2;
         var textW = dc.getTextWidthInPixels(data.stepsText, uiFont);
         var totalW = iconW + gap + textW;
-        var startX = 132 - (totalW / 2);
-        if (startX + totalW > 168) {
-            startX = 168 - totalW;
+        var startX = 130 - (totalW / 2);
+        if (startX + totalW > 166) {
+            startX = 166 - totalW;
         }
-        if (startX < 92) {
-            startX = 92;
+        if (startX < 74) {
+            startX = 74;
         }
 
         if (_iconSteps != null) {
-            dc.drawBitmap(startX, 364 - (iconH / 2), _iconSteps as Graphics.BitmapType);
+            dc.drawBitmap(startX, 370 - (iconH / 2), _iconSteps as Graphics.BitmapType);
         }
 
         resetOpaqueColor(dc, 0xFFFFFF);
         dc.drawText(
             startX + iconW + gap,
-            362,
+            368,
             uiFont,
             data.stepsText,
             Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
@@ -416,10 +416,10 @@ class SnCarbonView extends WatchUi.WatchFace {
         var pct = Math.round(rawRatio * 100.0).toNumber();
         var clampedRatio = (rawRatio > 1.0) ? 1.0 : rawRatio;
 
-        // Horizontal progress bar inside bottom-left card (x = 106..168, y = 384..390)
-        var barX = 106;
-        var barY = 384;
-        var barW = 62;
+        // Horizontal progress bar inside bottom-left card with clean margins (x = 112..164, y = 388..394)
+        var barX = 112;
+        var barY = 388;
+        var barW = 52;
         var barH = 6;
 
         // Recessed dark track + subtle metallic border
@@ -469,23 +469,23 @@ class SnCarbonView extends WatchUi.WatchFace {
         var startX = CENTER_X - (totalW / 2);
 
         if (_iconHeart != null) {
-            dc.drawBitmap(startX, 365 - (iconH / 2), _iconHeart as Graphics.BitmapType);
+            dc.drawBitmap(startX, 370 - (iconH / 2), _iconHeart as Graphics.BitmapType);
         }
 
         resetOpaqueColor(dc, hasHr ? 0xFFFFFF : 0x7A808C);
         dc.drawText(
             startX + iconW + gap,
-            363,
+            368,
             uiFont,
             hrText,
             Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
         );
 
-        // ECG Waveform across x = 193..261, baseline y = 398
+        // ECG Waveform across x = 192..262, baseline y = 405
         if (!hasHr) {
             setStrokeTool(dc, 0xFF4A2024);
             dc.setPenWidth(1);
-            dc.drawLine(193, 398, 261, 398);
+            dc.drawLine(192, 405, 262, 405);
             resetOpaqueColor(dc, 0xFFFFFF);
             return;
         }
@@ -533,7 +533,7 @@ class SnCarbonView extends WatchUi.WatchFace {
                 return Math.round(p1[1] + (p2[1] - p1[1]) * t).toNumber();
             }
         }
-        return 398;
+        return 405;
     }
 
     private function drawBottomStress(dc as Dc, data as WatchData) as Void {
@@ -547,35 +547,35 @@ class SnCarbonView extends WatchUi.WatchFace {
         var gap = 3;
         var textW = dc.getTextWidthInPixels(stressText, uiFont);
         var totalW = iconW + gap + textW;
-        var startX = 314 - (totalW / 2);
-        if (startX < 276) {
-            startX = 276;
+        var startX = 318 - (totalW / 2);
+        if (startX < 280) {
+            startX = 280;
         }
-        if (startX + totalW > 348) {
-            startX = 348 - totalW;
+        if (startX + totalW > 356) {
+            startX = 356 - totalW;
         }
 
         if (_iconStress != null) {
-            dc.drawBitmap(startX, 365 - (iconH / 2), _iconStress as Graphics.BitmapType);
+            dc.drawBitmap(startX, 370 - (iconH / 2), _iconStress as Graphics.BitmapType);
         }
 
         resetOpaqueColor(dc, hasStress ? 0xFFFFFF : 0x7A808C);
         dc.drawText(
             startX + iconW + gap,
-            363,
+            368,
             uiFont,
             stressText,
             Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
         );
 
-        // 10 crisp horizontal-row LED segments (each = 10% stress), aligned symmetrically with steps bar
-        // Placed strictly inside bottom-right card: x = 286..344 (w=58), y = 382..390 (h=8)
+        // 10 crisp horizontal-row LED segments (each = 10% stress), symmetrical margins inside bottom-right card
+        // x = 290..338 (w=48), y = 387..395 (h=8) -> 10px from left border, 14px+ from curved bezel
         var nSegs = 10;
-        var segW = 4;
+        var segW = 3;
         var segGap = 2;
         var segH = 8;
-        var baseX = 286;
-        var baseY = 382;
+        var baseX = 290;
+        var baseY = 387;
         var litCount = 0;
         if (hasStress && stressVal > 0) {
             litCount = Math.round((stressVal.toFloat() / 100.0) * nSegs.toFloat()).toNumber();

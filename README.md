@@ -3,8 +3,26 @@
 Kolekcja autorskich tarcz na zegarki Garmin (Connect IQ / Monkey C) z logo **SN**.
 
 ## Tarcze w repozytorium
-- **[sn-minimal](./sn-minimal)** — *SN Minimal*: minimalistyczna cyfrowa tarcza na czarnym tle AMOLED z animowanymi ikonami pogody, animacją ładowania baterii, krokami, tętnem, stresem, powiadomieniami i alarmami.
-- **[sn-carbon](./sn-carbon)** — *SN Carbon*: fotorealistyczna tarcza na `fr970` (454×454 AMOLED) z karbonowym tłem, metalicznym logo SN z czerwonym podświetleniem, laserowym sekundnikiem po obwodzie, polską datą i pogodą, poziomym paskiem kroków, tętnem z animowanym EKG, 10-segmentowym wskaźnikiem stresu oraz trybem AOD.
+
+### SN Carbon
+[![SN Carbon](./sn-carbon/assets/sn-carbon-hero-1440x720.png)](https://apps.garmin.com/apps/05187be9-5498-4a31-a1fe-c3e2fe5d517c)
+
+Fotorealistyczna tarcza na **Garmin Forerunner 970 (`fr970`, AMOLED)** z karbonowym tłem, metalicznym logo SN z czerwonym podświetleniem, płynnym laserowym sekundnikiem po obwodzie, polską datą i pogodą, poziomym paskiem kroków, tętnem z animowanym EKG, 10-segmentowym wskaźnikiem stresu oraz trybem AOD.
+
+- **Garmin Connect IQ Store:** [SN Carbon](https://apps.garmin.com/apps/05187be9-5498-4a31-a1fe-c3e2fe5d517c)
+- **Kod i dokumentacja:** [`sn-carbon/`](./sn-carbon)
+
+---
+
+### SN Minimal
+[![SN Minimal](./sn-minimal/assets/sn-minimal-hero-1440x720.png)](https://apps.garmin.com/apps/bfeb0b50-b037-4150-ba27-278a41132956)
+
+Minimalistyczna cyfrowa tarcza na czarnym tle AMOLED (`454×454`, `416×416`, `390×390`) z animowanymi ikonami pogody, animacją ładowania baterii, krokami, tętnem, stresem, powiadomieniami, alarmami oraz trybem AOD.
+
+- **Garmin Connect IQ Store:** [SN Minimal](https://apps.garmin.com/apps/bfeb0b50-b037-4150-ba27-278a41132956)
+- **Kod i dokumentacja:** [`sn-minimal/`](./sn-minimal)
+
+---
 
 ## Struktura
 Każda tarcza znajduje się w osobnym podkatalogu (`sn-<nazwa>/`) z własnym `manifest.xml`, `manifest-beta.xml`, `monkey.jungle`, `build.sh`, zasobami oraz kodem źródłowym.

@@ -1,15 +1,19 @@
 # SN Carbon — Garmin Watch Face
 
-Tarcza cyfrowa dla zegarka Garmin **Forerunner 970 (`fr970`, 454×454 AMOLED)** z teksturą włókna węglowego, szczotkowanym metalowym logo **SN** z podświetleniem laserowym, obwodowym wskaźnikiem sekund i trybem Always-On Display (AOD).
+[![SN Carbon](./assets/sn-carbon-hero-1440x720.png)](https://apps.garmin.com/apps/05187be9-5498-4a31-a1fe-c3e2fe5d517c)
+
+**[Pobierz w Garmin Connect IQ Store](https://apps.garmin.com/apps/05187be9-5498-4a31-a1fe-c3e2fe5d517c)**
+
+Tarcza cyfrowa dla zegarka Garmin **Forerunner 970 (`fr970`, 454×454 AMOLED)** z fotorealistyczną teksturą włókna węglowego, szczotkowanym metalowym logo **SN** z czerwonym podświetleniem, płynnym obwodowym wskaźnikiem sekund i trybem Always-On Display (AOD).
 
 ## Funkcje
-- **Tło Carbon & X-Frame** — wielowarstwowy splot włókna węglowego 2×2 z fazowaną ramą ze szczotkowanego tytanu i obwodową podziałką sekundową
+- **Tło Carbon & X-Frame** — fotorealistyczny splot włókna węglowego, rama ze szczotkowanego tytanu oraz pełnoekranowy bezel z czerwonymi kwadransami (`12, 3, 6, 9`)
 - **Logo SN + czerwone podświetlenie** — metaliczne logo SN ze szczotkowaną fakturą i czterema podświetlonymi czerwonymi prętami
-- **Zegar cyfrowy (`HH:MM`)** — duże, zaokrąglone cyfry z centralnym świecącym dwukropkiem (tryb 12/24h z ustawień zegarka)
-- **Obwodowy laser sekundowy** — czerwona głowica laserowa z efektem komety przesuwająca się po zewnętrznym pierścieniu co sekundę
-- **Alarmy i powiadomienia** (lewa góra) oraz **poziom baterii + łuk postępu** (prawa góra, z animacją ładowania)
-- **Belka środkowa** — polska data (np. `ŚR 09 GRU`) oraz ikona pogody i temperatura
-- **Dolne panele** — kroki z łukiem celu dziennego, tętno z wykresem EKG oraz poziom stresu ze skalą promieniową
+- **Zegar cyfrowy (`HH:MM`)** — duże, symetryczne cyfry tabelaryczne z białym dwukropkiem (tryb 12/24h z ustawień zegarka)
+- **Obwodowy laser sekundowy** — czerwona głowica laserowa z płynną, 18-stopniową smugą przesuwającą się po zewnętrznym pierścieniu co sekundę
+- **Alarmy i powiadomienia** (lewa góra) oraz **bateria z dynamicznym kolorem i animacją ładowania** (prawa góra)
+- **Belka środkowa** — polska data z 3-literowym dniem tygodnia (np. `SOB 12 GRU`) oraz ikona pogody i temperatura (`°C`/`°F`)
+- **Dolne panele** — kroki z poziomym paskiem postępu (czerwony `< 100%`, biały `>= 100%`), tętno z animowanym wykresem EKG oraz poziom stresu z 10-segmentowym wskaźnikiem LED
 - **Always-On Display (AOD)** — oszczędny, ciemny tryb AMOLED z cienkim konturowym zegarem i przesunięciem pikseli co minutę chroniącym przed wypaleniem ekranu
 
 ## Generowanie zasobów
