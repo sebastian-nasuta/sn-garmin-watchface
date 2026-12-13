@@ -756,13 +756,13 @@ def render_bmfont_sheet(
 
 def build_clock_fonts():
     """
-    Build ClockActive (86px bold rounded condensed) and ClockAod (86px hollow <=3px outline)
-    from identical digit silhouettes (Bionic_Bold.ttf calibrated to 86px cap height).
+    Build ClockActive (102px bold rounded condensed, tabular) and ClockAod (102px hollow outline, tabular)
+    from identical digit silhouettes (Bionic_Bold.ttf calibrated to 102px cap height).
     """
-    cap_h = 86
+    cap_h = 102
     ss_font = 4
-    ttf = ImageFont.truetype(FONT_CLOCK, 120 * ss_font)
-    tmp = Image.new("L", (400 * ss_font, 200 * ss_font), 0)
+    ttf = ImageFont.truetype(FONT_CLOCK, 136 * ss_font)
+    tmp = Image.new("L", (400 * ss_font, 220 * ss_font), 0)
     td = ImageDraw.Draw(tmp)
     td.text((50 * ss_font, 20 * ss_font), "0", font=ttf, fill=255)
     bbox0 = tmp.getbbox()
@@ -770,11 +770,12 @@ def build_clock_fonts():
     scale_y = (cap_h * ss_font) / float(raw_h)
     scale_x = scale_y * 0.96
 
-    active_glyphs = {}
-    aod_glyphs = {}
+    raw_active = {}
+    raw_aod = {}
+    max_tw = 0
 
     for ch in "0123456789":
-        canvas = Image.new("L", (220 * ss_font, 220 * ss_font), 0)
+        canvas = Image.new("L", (240 * ss_font, 240 * ss_font), 0)
         cd = ImageDraw.Draw(canvas)
         cd.text((30 * ss_font, 30 * ss_font), ch, font=ttf, fill=255)
         bb = canvas.getbbox()
@@ -785,9 +786,9 @@ def build_clock_fonts():
         g_ss = crop.resize((tw_ss, th_ss), Image.LANCZOS)
 
         tw = max(1, int(round(tw_ss / float(ss_font))))
+        max_tw = max(max_tw, tw)
         g_active = g_ss.resize((tw, cap_h), Image.LANCZOS)
-        xadv = tw + 7
-        active_glyphs[ord(ch)] = (g_active, 3, 0, xadv)
+        raw_active[ord(ch)] = (g_active, tw)
 
         pad = 4 * ss_font
         padded = Image.new("L", (tw_ss + 2 * pad, th_ss + 2 * pad), 0)
@@ -798,10 +799,21 @@ def build_clock_fonts():
         outline_ss = ImageChops.subtract(padded, inner)
         outline_crop = outline_ss.crop((pad, pad, pad + tw_ss, pad + th_ss))
         g_aod = outline_crop.resize((tw, cap_h), Image.LANCZOS)
-        aod_glyphs[ord(ch)] = (g_aod, 3, 0, xadv)
+        raw_aod[ord(ch)] = (g_aod, tw)
 
-    s_act = render_bmfont_sheet("ClockActive", "ClockActive", "clock_active.fnt", "clock_active.png", 86, active_glyphs, 512, 256)
-    s_aod = render_bmfont_sheet("ClockAod", "ClockAod", "clock_aod.fnt", "clock_aod.png", 86, aod_glyphs, 512, 256)
+    # Strictly tabular monospaced advance so 1 is centered identically to all other digits
+    tab_adv = max_tw + 6
+    active_glyphs = {}
+    aod_glyphs = {}
+    for code, (g_img, tw) in raw_active.items():
+        xoff = (tab_adv - tw) // 2
+        active_glyphs[code] = (g_img, xoff, 0, tab_adv)
+    for code, (g_img, tw) in raw_aod.items():
+        xoff = (tab_adv - tw) // 2
+        aod_glyphs[code] = (g_img, xoff, 0, tab_adv)
+
+    s_act = render_bmfont_sheet("ClockActive", "ClockActive", "clock_active.fnt", "clock_active.png", cap_h, active_glyphs, 512, 320)
+    s_aod = render_bmfont_sheet("ClockAod", "ClockAod", "clock_aod.fnt", "clock_aod.png", cap_h, aod_glyphs, 512, 320)
     return s_act, s_aod
 
 

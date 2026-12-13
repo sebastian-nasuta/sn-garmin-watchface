@@ -9,8 +9,8 @@ class SnCarbonView extends WatchUi.WatchFace {
     private static const CENTER_X = 227;
     private static const CENTER_Y = 227;
     private static const CLOCK_CY = 230;
-    private static const HOURS_RIGHT_X = 211;
-    private static const MINS_LEFT_X = 243;
+    private static const HOURS_RIGHT_X = 210;
+    private static const MINS_LEFT_X = 244;
     private static const LASER_R = 221;
 
     private static const ECG_POINTS = [
@@ -342,11 +342,11 @@ class SnCarbonView extends WatchUi.WatchFace {
         );
 
         // Crisp white colon squares with matching (+2, +3) drop shadow like the digits
-        var dotW = 12;
-        var dotH = 12;
+        var dotW = 14;
+        var dotH = 14;
         var dotX = CENTER_X - (dotW / 2);
-        var topY = (CLOCK_CY - 21) - (dotH / 2);
-        var botY = (CLOCK_CY + 21) - (dotH / 2);
+        var topY = (CLOCK_CY - 24) - (dotH / 2);
+        var botY = (CLOCK_CY + 24) - (dotH / 2);
 
         resetOpaqueColor(dc, 0x050507);
         dc.fillRoundedRectangle(dotX + 2, topY + 3, dotW, dotH, 3);
