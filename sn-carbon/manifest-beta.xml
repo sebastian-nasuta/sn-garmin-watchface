@@ -5,7 +5,7 @@
                     name="@Strings.AppName"
                     entry="SnCarbonApp"
                     launcherIcon="@Drawables.LauncherIcon"
-                    minApiLevel="4.0.0">
+                    minApiLevel="4.2.0">
         <iq:products>
             <iq:product id="fr970"/>
             <iq:product id="fr965"/>
@@ -26,6 +26,7 @@
         </iq:products>
         <iq:permissions>
             <iq:uses-permission id="SensorHistory"/>
+            <iq:uses-permission id="ComplicationSubscriber"/>
         </iq:permissions>
         <iq:languages>
             <iq:language>eng</iq:language>

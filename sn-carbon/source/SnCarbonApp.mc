@@ -15,7 +15,7 @@ class SnCarbonApp extends Application.AppBase {
     }
 
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [ new SnCarbonView() ];
+        return [ new SnCarbonView(), new SnCarbonDelegate() ];
     }
 
 }
