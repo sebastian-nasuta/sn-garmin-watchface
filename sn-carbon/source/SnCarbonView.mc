@@ -35,6 +35,7 @@ class SnCarbonView extends WatchUi.WatchFace {
     private var _fontClockAod as Graphics.FontType? = null;
     private var _fontUi as Graphics.FontType? = null;
     private var _fontUiAod as Graphics.FontType? = null;
+    private var _buildTag as String = "";
 
     private var _weatherRenderer as WeatherRenderer;
 
@@ -122,6 +123,12 @@ class SnCarbonView extends WatchUi.WatchFace {
         if (_fontUiAod == null) {
             _fontUiAod = WatchUi.loadResource(Rez.Fonts.UiTextAod) as Graphics.FontType;
         }
+        if (_buildTag.length() == 0) {
+            var tagRes = WatchUi.loadResource(Rez.Strings.BuildTag);
+            if (tagRes != null && tagRes instanceof String) {
+                _buildTag = tagRes;
+            }
+        }
     }
 
     private function drawActive(dc as Dc, data as WatchData) as Void {
@@ -146,6 +153,7 @@ class SnCarbonView extends WatchUi.WatchFace {
         drawBottomSteps(dc, data);
         drawBottomHeartRate(dc, data);
         drawBottomStress(dc, data);
+        drawBetaBadge(dc);
         drawPerimeterLaser(dc, data.sec);
 
         resetOpaqueColor(dc, 0xFFFFFF);
@@ -609,6 +617,29 @@ class SnCarbonView extends WatchUi.WatchFace {
 
         resetOpaqueColor(dc, 0xFFFFFF);
         dc.setPenWidth(1);
+    }
+
+    private function drawBetaBadge(dc as Dc) as Void {
+        if (_buildTag.length() == 0) {
+            return;
+        }
+        var uiFont = (_fontUi != null) ? (_fontUi as Graphics.FontType) : Graphics.FONT_XTINY;
+        var textW = dc.getTextWidthInPixels(_buildTag, uiFont);
+        var badgeW = textW + 14;
+        var badgeX = CENTER_X - (badgeW / 2);
+        setFillTool(dc, 0xCC991414);
+        dc.fillRoundedRectangle(badgeX, 29, badgeW, 20, 4);
+        setStrokeTool(dc, 0xFFFF3B30);
+        dc.setPenWidth(1);
+        dc.drawRoundedRectangle(badgeX, 29, badgeW, 20, 4);
+        resetOpaqueColor(dc, 0xFFFFFF);
+        dc.drawText(
+            CENTER_X,
+            39,
+            uiFont,
+            _buildTag,
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
+        );
     }
 
     private function drawPerimeterLaser(dc as Dc, sec as Number) as Void {
